@@ -1,0 +1,10 @@
+LOOP VALLEY: THIRD-PARTY ASSETS AND AI USE
+
+Third-party assets
+- Sky image: Partly_Cloudy, by Greg Zaal & Jarod Guest, https://polyhaven.com/a/qwantani_dusk_1_puresky, licence CC0. Used for the skybox in all levels.
+
+Self-made assets
+- Placeholder sound effects and music (Assets/_Project/Audio): generated with a script, original, no third-party content.
+
+AI assistance (declared as required by the assignment)
+- Claude (Anthropic) was used for step-by-step guidance on Unity and Git, for drafting C# gameplay scripts, for generating the placeholder audio files, and for drafting early planning documents. All code was tested and integrated by the team.
