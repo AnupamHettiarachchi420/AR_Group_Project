@@ -5,11 +5,6 @@ using UnityEngine;
 public static class LoopValleyTerrainTools
 {
     const string TreePath = "Assets/_Project/Prefabs/Environment/Tree_Simple.prefab";
-
-    // Dirt patch around the crop plots, in metres from the terrain centre.
-    static readonly Vector2 DirtCentre = new Vector2(0f, -3f);
-    const float DirtRadius = 7f;
-
     const int TreeCount = 90;
     const float MinTreeDistance = 26f;
 
@@ -24,6 +19,29 @@ public static class LoopValleyTerrainTools
         return t;
     }
 
+    // Finds the farm from the crop plots in the scene (world X and Z).
+    static void FindFarm(out Vector2 centre, out float radius)
+    {
+        centre = new Vector2(0f, -3f);
+        radius = 10f;
+
+        CropPlot[] plots = Object.FindObjectsByType<CropPlot>();
+        if (plots.Length == 0) return;
+
+        Vector2 sum = Vector2.zero;
+        foreach (var p in plots)
+            sum += new Vector2(p.transform.position.x, p.transform.position.z);
+        centre = sum / plots.Length;
+
+        float max = 0f;
+        foreach (var p in plots)
+        {
+            float d = Vector2.Distance(centre, new Vector2(p.transform.position.x, p.transform.position.z));
+            if (d > max) max = d;
+        }
+        radius = max + 5f;
+    }
+
     [MenuItem("Loop Valley/Auto Paint Selected Terrain")]
     static void AutoPaint()
     {
@@ -35,15 +53,17 @@ public static class LoopValleyTerrainTools
         if (layers < 3)
         {
             EditorUtility.DisplayDialog("Loop Valley",
-                "Add three terrain layers first, in this order: grass, dirt, rock.", "OK");
+                "Add three terrain layers first, in this order: base ground, dirt, rock.", "OK");
             return;
         }
 
+        FindFarm(out Vector2 farmCentre, out float farmRadius);
         Undo.RegisterCompleteObjectUndo(td, "Auto paint terrain");
 
         int res = td.alphamapResolution;
         float[,,] map = new float[res, res, layers];
         Vector3 size = td.size;
+        Vector3 origin = terrain.transform.position;
 
         for (int y = 0; y < res; y++)
         {
@@ -54,29 +74,27 @@ public static class LoopValleyTerrainTools
                 float height = td.GetInterpolatedHeight(nx, ny);
                 float steep = td.GetSteepness(nx, ny);
 
-                float wx = (nx - 0.5f) * size.x;
-                float wz = (ny - 0.5f) * size.z;
+                float wx = origin.x + nx * size.x;
+                float wz = origin.z + ny * size.z;
 
-                // Rock on steep or high ground.
                 float rock = Mathf.Clamp01((steep - 22f) / 10f);
                 rock = Mathf.Max(rock, Mathf.Clamp01((height - 7f) / 3f) * 0.7f);
 
-                // Dirt patch around the farm, with a ragged edge.
                 float noise = Mathf.PerlinNoise(wx * 0.2f + 100f, wz * 0.2f + 100f);
-                float d = Vector2.Distance(new Vector2(wx, wz), DirtCentre) + (noise - 0.5f) * 4f;
-                float dirt = Mathf.Clamp01(1f - (d - DirtRadius * 0.6f) / (DirtRadius * 0.4f));
+                float d = Vector2.Distance(new Vector2(wx, wz), farmCentre) + (noise - 0.5f) * 4f;
+                float dirt = Mathf.Clamp01(1f - (d - farmRadius * 0.6f) / (farmRadius * 0.4f));
                 dirt *= 1f - rock;
 
-                float grass = Mathf.Clamp01(1f - rock - dirt);
+                float baseGround = Mathf.Clamp01(1f - rock - dirt);
 
-                map[y, x, 0] = grass;
+                map[y, x, 0] = baseGround;
                 map[y, x, 1] = dirt;
                 map[y, x, 2] = rock;
             }
         }
 
         td.SetAlphamaps(0, 0, map);
-        Debug.Log("Terrain painted: grass, dirt patch and rocky slopes.");
+        Debug.Log("Terrain painted around a farm at " + farmCentre + ", radius " + farmRadius.ToString("0.0"));
     }
 
     [MenuItem("Loop Valley/Scatter Trees On Selected Terrain")]
@@ -89,8 +107,7 @@ public static class LoopValleyTerrainTools
         GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(TreePath);
         if (prefab == null)
         {
-            EditorUtility.DisplayDialog("Loop Valley",
-                "Tree prefab not found at " + TreePath, "OK");
+            EditorUtility.DisplayDialog("Loop Valley", "Tree prefab not found at " + TreePath, "OK");
             return;
         }
 
