@@ -125,8 +125,8 @@ public class CropPlot : MonoBehaviour
         if (!hasCrop) return;
 
         float h = Mathf.Max(0.3f, growth);
-        cropVisual.localScale = new Vector3(0.5f, h, 0.5f);
-        cropVisual.localPosition = new Vector3(0f, 0.2f + h * 0.5f, 0f);
+        cropVisual.localScale = new Vector3(0.9f, h, 0.9f);
+        cropVisual.localPosition = new Vector3(0f, 0.2f, 0f);
 
         Color c = growingColor;
         if (State == PlotState.Ripe) c = ripeColor;
