@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7576924666102596131}
   - component: {fileID: 603963152655420972}
   - component: {fileID: 5741958133881027212}
+  - component: {fileID: 1577564333360178878}
   m_Layer: 0
   m_Name: Chicken
   m_TagString: Untagged
@@ -153,6 +154,22 @@ MonoBehaviour:
   idleTimeRange: {x: 2, y: 5}
   secondsBetweenManure: 5
   manurePrefab: {fileID: 8270262320887099422, guid: 8e90bb1e6cd524743b144c6cf5e770c2, type: 3}
+--- !u!114 &1577564333360178878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6684068631197282777}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b16e28dd5c1c344b52f0feefb8adc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimator
+  animator: {fileID: 0}
+  agent: {fileID: 0}
+  controller: {fileID: 0}
+  dampTime: 0.1
 --- !u!1001 &2297215712079253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -205,13 +222,63 @@ PrefabInstance:
       propertyPath: m_Name
       value: Art_Chicken
       objectReference: {fileID: 0}
+    - target: {fileID: 7876023681238672744, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.97629607
+      objectReference: {fileID: 0}
+    - target: {fileID: 7876023681238672744, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.2164396
+      objectReference: {fileID: 0}
+    - target: {fileID: 7876023681238672744, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7876023681238672744, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7876023681238672744, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 25
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3000382862618276953}
   m_SourcePrefab: {fileID: 100100000, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
 --- !u!4 &541153455176206974 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
   m_PrefabInstance: {fileID: 2297215712079253}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &921338653948547268 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9a610136bb0472f48bc48fe873471c5b, type: 3}
+  m_PrefabInstance: {fileID: 2297215712079253}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &3000382862618276953
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921338653948547268}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7efe28e2d2488894bbc7d6491202944b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
