@@ -45,6 +45,7 @@ GameObject:
   - component: {fileID: 3950714483808389505}
   - component: {fileID: 4248149045290694623}
   - component: {fileID: 2703104757603148164}
+  - component: {fileID: 1597626147217658731}
   m_Layer: 0
   m_Name: HelperRobot
   m_TagString: Untagged
@@ -192,6 +193,22 @@ MonoBehaviour:
   rechargePerSecond: 10
   state: 0
   battery: 0
+--- !u!114 &1597626147217658731
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2399731654308869943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27b16e28dd5c1c344b52f0feefb8adc7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimator
+  animator: {fileID: 0}
+  agent: {fileID: 0}
+  controller: {fileID: 0}
+  dampTime: 0.1
 --- !u!1001 &8841024168221651459
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -247,8 +264,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d76ddf361e36b154f9ab72e59305cc79, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 41651814961570437}
   m_SourcePrefab: {fileID: 100100000, guid: d76ddf361e36b154f9ab72e59305cc79, type: 3}
+--- !u!1 &8534542786428637010 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: d76ddf361e36b154f9ab72e59305cc79, type: 3}
+  m_PrefabInstance: {fileID: 8841024168221651459}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &41651814961570437
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8534542786428637010}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 230eb2c5eb6267f4490b64f7d355fabb, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!4 &9023834723327399400 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: d76ddf361e36b154f9ab72e59305cc79, type: 3}
